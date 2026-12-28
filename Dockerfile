@@ -1,9 +1,9 @@
 # Build the WAR from source
 FROM maven:3.9-eclipse-temurin-8 AS build
 WORKDIR /app
-COPY pom.xml .
+COPY maven-settings.xml pom.xml ./
 COPY src ./src
-RUN mvn -q -B package
+RUN mvn -q -B -s maven-settings.xml package
 
 # Run it on Tomcat 9
 FROM tomcat:9.0-jdk17-temurin

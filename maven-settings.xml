@@ -1,0 +1,10 @@
+<settings>
+  <!-- Download from Google's copy of Maven Central, which avoids "429 Too Many Requests" on shared build servers -->
+  <mirrors>
+    <mirror>
+      <id>google-maven-central</id>
+      <mirrorOf>central</mirrorOf>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+    </mirror>
+  </mirrors>
+</settings>
