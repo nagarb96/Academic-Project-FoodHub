@@ -1,3 +1,6 @@
+**Live demo:** https://cautious-cod-r7r94grq667fxjwg-8080.app.github.dev/FoodHub.jsp
+*(Runs in GitHub Codespaces, so it works only while the Codespace is running and port 8080 is set to Public.)*
+
 > **Note:** the updated website and the guide below apply to the [`live-ready` branch](https://github.com/nagarb96/Academic-Project-FoodHub/tree/live-ready). The code on `master` is the original version.
 
 # Food Course Ordering System
