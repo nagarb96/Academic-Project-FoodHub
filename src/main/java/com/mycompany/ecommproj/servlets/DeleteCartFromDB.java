@@ -24,8 +24,17 @@ public class DeleteCartFromDB extends HttpServlet {
             int id = Integer.parseInt(request.getParameter("id"));
             
             CartDAO c = new CartDAOImpl();
-            c.delete(id);
-            
+            com.mycompany.ecommproj.model.User user = (com.mycompany.ecommproj.model.User) request.getSession().getAttribute("currUser");
+            if (user == null) {
+                response.sendRedirect("FoodHub.jsp");
+                return;
+            }
+            // people may only remove items from their own cart
+            for (com.mycompany.ecommproj.model.Cart item : c.getCart(user.getEmail())) {
+                if (item.getId() == id) {
+                    c.delete(id);
+                }
+            }
             response.sendRedirect("ViewCartItems.jsp");
             
         }

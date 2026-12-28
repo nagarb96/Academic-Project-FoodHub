@@ -44,7 +44,7 @@ public class EditProductToDB extends HttpServlet{
             System.out.println(currPath);
 
 //            if( p.getSubmittedFileName().endsWith(".jpg") || p.getSubmittedFileName().endsWith(".jpeg")){
-            if( true ){
+            if( p.getSize() > 0 ){
                 String filePath = currPath + "/image";
                 FileOutputStream fos = new FileOutputStream(filePath);
 
@@ -56,10 +56,7 @@ public class EditProductToDB extends HttpServlet{
 
                 fos.close();
 
-                Cloudinary cloudinary = new Cloudinary(ObjectUtils.asMap(
-                    "cloud_name", "foodproject",
-                    "api_key", "556492561541632",
-                    "api_secret", "0MVQxKSwcupz9sxR9FyX2-wp_RI"));
+                Cloudinary cloudinary = new Cloudinary(); // reads the CLOUDINARY_URL environment variable
             
                 Map uploadResult = cloudinary.uploader().upload(new File(filePath), ObjectUtils.emptyMap());
             
@@ -76,7 +73,7 @@ public class EditProductToDB extends HttpServlet{
         prod.setPrice(price);
         prod.setDescription( description );
         prod.setCategoryName(CategoryName);
-        prod.setImageUrl(image);
+        prod.setImageUrl(image != null ? image : new ProductDAOImpl().getProduct(id).getImageUrl());
         
         
         ProductDAO cdao = new ProductDAOImpl();

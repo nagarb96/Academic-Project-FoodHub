@@ -10,6 +10,7 @@
 <%@page import="com.mycompany.ecommproj.dao.CartDAO"%>
 <%@page import="com.mycompany.ecommproj.dao.CartDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<% if (session.getAttribute("currUser") == null) { response.sendRedirect("FoodHub.jsp"); return; } %>
 <%
     CartDAO cdao = new CartDAOImpl();
     
@@ -38,7 +39,7 @@
 
             <c:when test="${not empty list}">
 
-                <table class="table table-striped" >
+                <div class="table-responsive"><table class="table table-striped" >
             <thead>
             <tr>
                 <th  style="font-weight: bold;">Product Id</th>
@@ -57,7 +58,7 @@
 
             <tr>
                 <td>${x.getProduct().getId()}</td>
-                <td><img src="${x.getProduct().getImageUrl()}" class="img img-thumbnail" style="width:10%; height:10%;"></td>
+                <td><img src="${x.getProduct().getImageUrl()}" class="img img-thumbnail" style="width:80px;"></td>
                 <td>${x.getProduct().getName()}</td>
                 <td>${x.getQty()}</td>
                 <td>${x.getProduct().getPrice()}</td>
@@ -71,19 +72,21 @@
 
             </c:forEach>
 
-        </table>
+        </table></div>
 
             </c:when>
             
             <c:otherwise>
-                <h1 class="alert alert-danger" >No Products in System</h1>
+                <h1 class="alert alert-danger" >Your cart is empty</h1>
             </c:otherwise>
 
         </c:choose>
     </div>
-            <h1 style="text-align: right; width: 80%">Grand Total: <c:out value="${grandTotal}"></c:out></h1>
+            <c:if test="${not empty list}">
+    <h1 style="text-align: right; width: 80%">Grand Total: <c:out value="${grandTotal}"></c:out></h1>
     <div class="col-md-12" style="text-align: center;">
     <a href="thankyou.jsp" class="btn btn-primary">Confirm</a>
     </div>
+    </c:if>
     </body>
 </html>

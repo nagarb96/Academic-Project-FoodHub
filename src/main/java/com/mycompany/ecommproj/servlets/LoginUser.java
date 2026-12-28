@@ -43,8 +43,6 @@ public class LoginUser extends HttpServlet {
 
             User u = udao.getUser(email, password);
 
-            System.out.printf("email: %s, password: %s", email, password);
-            System.out.println("");
 
             if (u == null) {
                 response.sendRedirect("FoodHub.jsp?error=InvalidCredentials");

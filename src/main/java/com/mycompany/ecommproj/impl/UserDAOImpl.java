@@ -21,7 +21,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -51,7 +51,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -70,23 +70,6 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
-    public static void main(String[] args) {
-
-        User u = new User();
-//        c.setId(1);
-//        c.setName("a");
-//        c.setDescription("a");
-        u.setEmail("Nagarb100@gmail.com");
-        u.setUsername("Sachin Sain");
-        u.setPassword("1234567890");
-        u.setPhone("1234567890");
-
-        UserDAO udao = new UserDAOImpl();
-
-        udao.update(u);
-
-        System.out.println("Updated!!");
-    }
 
     @Override
     public List<User> getUser() {
@@ -99,7 +82,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -140,7 +123,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -165,7 +148,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -209,7 +192,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 
@@ -249,7 +232,7 @@ public class UserDAOImpl implements UserDAO {
 
             Class.forName("com.mysql.jdbc.Driver");
 
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
 
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setString(1, email);

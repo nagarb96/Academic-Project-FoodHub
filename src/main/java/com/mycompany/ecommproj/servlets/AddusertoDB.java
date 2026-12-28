@@ -21,16 +21,13 @@ public class AddusertoDB extends HttpServlet{
         String catusername = req.getParameter("catusername");
         String catpassword = req.getParameter("catpassword");
         String catphone = req.getParameter("catphone");
-        String catrole = req.getParameter("catrole");
-        String catactive = req.getParameter("catactive");
-        System.out.printf("Cat email: %s, Cat username: %s, Cat password %s, Cat phone %s, Cat role %s, Cat active %s",catemail, catusername, catpassword, catphone, catrole, catactive);
         
         User u = new User();
         u.setEmail(catemail);
         u.setUsername(catusername);
         u.setPassword(catpassword);
         u.setPhone(catphone);
-        u.setRole(catrole);
+        u.setRole("ROLE_USER"); // visitors can never choose their own role
         u.setActive(true);
         
         

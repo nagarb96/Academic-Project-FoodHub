@@ -7,28 +7,17 @@
 <head>
     <title>FoodHub</title>
     <link rel = "icon" href ="https://res.cloudinary.com/foodproject/image/upload/v1556708011/Logo/food_hub.png"> 
-    <link href="FoodHub.css">
+    <link href="FoodHub.css" rel="stylesheet">
     <style>
         *{font-family: 'Montserrat', sans-serif;
 }
     </style>
     <c:import url="Bootstrap link.jsp"></c:import>
-    <script>
-    function myMap() {
-    var mapOptions = {
-    center: new google.maps.LatLng(28.537517, 77.298226),
-    zoom: 10,
-    mapTypeId: google.maps.MapTypeId.HYBRID
-    };
-    var map = new google.maps.Map(document.getElementById("map"), mapOptions);
-    }
-    </script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyArid3bSw4Rfqsozqi-xVUN_GZkbjMu3Ow&callback=myMap" async defer></script>
-</head>
+    </head>
 <body>
 <c:import url="Navbar.jsp"></c:import>
             
-<div class="container-fluid" id="asd">
+<div class="container-fluid hero" id="asd">
 <div id="myCarousel" class="carousel slide" data-ride="carousel">
 
 <ol class="carousel-indicators">
@@ -79,7 +68,7 @@
 
 <div class="container">
 <div class="row">
-<div class="col-md-3">
+<div class="col-xs-6 col-md-3">
 <div class="thumbnail">
 <a href="Menu.jsp" target="_parent">
 <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093033/Images/menu-card_1.png" alt="pics">
@@ -90,9 +79,9 @@
 </div>
 </div>
 
-<div class="col-md-3">
+<div class="col-xs-6 col-md-3">
 <div class="thumbnail">
-<a href="#" target="_parent">
+<a href="Contactus.jsp" target="_parent">
 <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093033/Images/meeting.png" alt="pics">
 <div class="caption">
 <p>RESERVATION</p>
@@ -101,9 +90,9 @@
 </div>
 </div>
 
-<div class="col-md-3">
+<div class="col-xs-6 col-md-3">
 <div class="thumbnail">
-<a href="#" target="_parent">
+<a href="Menu.jsp?catName=Popular" target="_parent">
 <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/dinner.png" alt="Nature">
 <div class="caption">
 <p>FINE RECIPES</p>
@@ -112,9 +101,9 @@
 </div>
 </div>
 
-<div class="col-md-3">
+<div class="col-xs-6 col-md-3">
 <div class="thumbnail">
-<a href="#" target="_parent">
+<a href="Menu.jsp" target="_parent">
 <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093035/Images/salt.png" alt="Fjords">
 <div class="caption">
 <p>SPICY RECIPES</p>
@@ -128,7 +117,7 @@
 <div class="container">
 <div class="row">
 <div class="col-md-12">
-<h1 style="text-align: center; font-family: cursive;">Image Gallery</h1>
+<h1 class="section-title" style="text-align: center; font-family: cursive;">Image Gallery</h1>
 </div>
 </div>
 </div>
@@ -153,23 +142,20 @@
 </div>
 
 <div class="col-md-5">
-    <p style="font-family: cursive; font-size:18px; text-align: justify">FoodProject is a food ordering and delivery company based out of Delhi, India. FoodProject was inspired by the thought of providing a complete food ordering and delivery solution from the best neighbourhood restaurants to the urban foodie. A single window for ordering from a wide range of restaurants, we have our own exclusive fleet of delivery personnel to pickup orders from restaurants and deliver it to customers . Having our own fleet gives us the flexibility to offer customers a no minimum order policy on any restaurant and accept online payments for all partner restaurants that we work with. Our delivery personnel carry one order at a time which ensures we get reliable and fast deliveries.</p>
+    <p style="font-family: cursive; font-size:18px; text-align: justify">FoodHub is a food ordering and delivery company based out of Delhi, India. FoodHub was inspired by the thought of providing a complete food ordering and delivery solution from the best neighbourhood restaurants to the urban foodie. A single window for ordering from a wide range of restaurants, we have our own exclusive fleet of delivery personnel to pick up orders from restaurants and deliver it to customers. Having our own fleet gives us the flexibility to offer customers a no minimum order policy on any restaurant and accept online payments for all partner restaurants that we work with. Our delivery personnel carry one order at a time which ensures we get reliable and fast deliveries.</p>
 </div>
 </div>
 </div>
 
-<br><br><br>
-
-<h1 style="text-align: center; font-family: cursive;">Our Chef</h1>
-    
-<div class="container-fluid" id="asd12" style="text-align: center;">
+<div class="container-fluid hero" id="asd12" style="text-align: center;">
+<h1 style="text-align: center; font-family: cursive;" id="chefs">Our Chefs</h1>
 <div class="row">
 <div class="col-md-4">
-    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093030/Images/chef2.jpg" class="col-md-12" alt="chef" width="350" height="400" style="border-radius: 10px;">
+    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093030/Images/chef2.jpg" class="chef-img" alt="chef">
 <div class="caption" >
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb" id="asd3"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta" id="asd4"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter" id="asd5"></a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb" id="asd3"></a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta" id="asd4"></a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter" id="asd5"></a>
 </div>
 
 <div class="caption">
@@ -177,11 +163,11 @@
 </div>
 </div>
 <div class="col-md-4">
-    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/chef.jpg" class="col-md-12" alt="chef" width="350" height="400" style="border-radius: 10px;">
+    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/chef.jpg" class="chef-img" alt="chef">
 <div class="caption">
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb"  id="asd6"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta"  id="asd7"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter"  id="asd8"></a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb"  id="asd6"></a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta"  id="asd7"></a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter"  id="asd8"></a>
 </div>
 
 <div class="caption">
@@ -189,11 +175,11 @@
 </div>
 </div>
 <div class="col-md-4">
-    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093029/Images/chef1.jpg" class="col-md-12" alt="chef" width="350" height="400" style="border-radius: 10px;">
+    <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093029/Images/chef1.jpg" class="chef-img" alt="chef">
 <div class="caption">
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb"  id="asd9"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta" id="asd10"></a>
-    <a href="#"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter" id="asd11"></a>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/facebook.png" alt="fb"  id="asd9"></a>
+    <a href="https://www.instagram.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093032/Images/instagram.png" alt="insta" id="asd10"></a>
+    <a href="https://www.twitter.com" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/foodproject/image/upload/v1521093036/Images/twitter.png" alt="twitter" id="asd11"></a>
 </div>
 <div class="caption">
     <h3>Forkner</h3>
@@ -202,14 +188,13 @@
 </div>
 </div>
 
-<div class="container-fluid" id="asd">
+<div class="container-fluid hero" id="asd">
 <div class="row">
 <div class="col-md-12">
-<div id="map" style="width:100%;height:400px;background:yellow"></div>
+<iframe title="Our location" src="https://www.google.com/maps?q=28.537517,77.298226&z=12&output=embed" style="width:100%;height:400px;border:0;" loading="lazy"></iframe>
 </div>
 </div>
 </div>
-<br>
 
 <c:import url="Footer.jsp"></c:import>
 

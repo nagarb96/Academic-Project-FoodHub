@@ -26,7 +26,12 @@ public class AddToCart extends HttpServlet {
         try (PrintWriter out = response.getWriter()) {
             int pid = Integer.parseInt(request.getParameter("productid"));
             int qty = Integer.parseInt(request.getParameter("qty"));
-            String uid = request.getParameter("userid");
+            com.mycompany.ecommproj.model.User user = (com.mycompany.ecommproj.model.User) request.getSession().getAttribute("currUser");
+            if (user == null) {
+                response.sendRedirect("FoodHub.jsp");
+                return;
+            }
+            String uid = user.getEmail();
         
             
             Cart c = new Cart();

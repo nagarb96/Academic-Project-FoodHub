@@ -11,6 +11,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 
+<% if (session.getAttribute("currUser") == null) { response.sendRedirect("FoodHub.jsp"); return; } %>
 <%
     CartDAO cdao = new CartDAOImpl();
     cdao.delete( ((User)request.getSession().getAttribute("currUser")).getEmail() );
@@ -26,7 +27,8 @@
     <c:import url="Navbar.jsp"></c:import>
         <div class="container-fluid">
             <div class="col-md-12" >
-                <h1 style="font-family: 'Indie Flower', cursive; text-align: center;">Thank you</h1>
+                <h1 style="font-family: 'Indie Flower', cursive; text-align: center;">Thank you for your order!</h1>
+                <p class="text-center"><a href="Menu.jsp" class="btn btn-primary">Back to Menu</a></p>
         </div>
         </div>
     </body>

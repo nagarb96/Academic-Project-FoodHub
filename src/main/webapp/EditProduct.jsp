@@ -67,7 +67,7 @@
             
             <select class="form-control" name="CategoryName">
                     <c:forEach items="${catList}" var="x">
-                        <option value="${x.getName()}" title="${x.getDescription()}">${x.getName()}</option>
+                        <option value="${x.getName()}" title="${x.getDescription()}" ${x.getName() == currCat.getCategoryName() ? 'selected' : ''}>${x.getName()}</option>
                     </c:forEach>
                     
                 </select>

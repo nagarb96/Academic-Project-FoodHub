@@ -16,3 +16,6 @@
 
 ## 📌 Status
 This is an academic learning project and not actively maintained.
+
+## About This Project
+This project was created by Brijesh Nagar while doing the NIIT Software Engineering course, with the help of a teacher. I learned a lot of things in this project about how things work.

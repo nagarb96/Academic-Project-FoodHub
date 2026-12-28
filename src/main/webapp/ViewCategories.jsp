@@ -48,7 +48,7 @@
 
             <c:when test="${not empty list}">
 
-                <table class="table table-striped">
+                <div class="table-responsive"><table class="table table-striped">
 
                     <thead>
                         <tr>
@@ -76,7 +76,7 @@
 
                     </tbody>
 
-                </table>
+                </table></div>
 
             </c:when>
             

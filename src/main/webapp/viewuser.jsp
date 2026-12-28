@@ -1,3 +1,4 @@
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page import="com.mycompany.ecommproj.impl.UserDAOImpl"%>
 <%@page import="com.mycompany.ecommproj.dao.UserDAO"%>
@@ -22,15 +23,14 @@
     <body>
         
         <center><div style="margin-top: 30px;">
-        <a href="user.jsp" style=" text-decoration: none; color: skyblue; border-radius: 5px;border: 1px solid black; background-color: transparent; padding: 10px;">Add User</a>
-        </div</center>
+        <a href="FoodHub.jsp" class="btn btn-default">Back to Home</a>
+        </div></center>
         
-        <table class="table " style="margin-top: 30px;">
+        <div class="table-responsive"><table class="table " style="margin-top: 30px;">
             <thead>
                 <tr>
                     <th>Email</th>
                     <th>Username</th>
-                    <th>Password</th>
                     <th>Phone</th>
                     <th>Role</th>
                     <th>Active</th>
@@ -42,10 +42,9 @@
             <tbody>
                 <c:forEach items="${list}" var="user">
                 <tr>
-                    <td>${user.getEmail()}</td>
-                    <td>${user.getUsername()}</td>
-                    <td>${user.getPassword()}</td>
-                    <td>${user.getPhone()}</td>
+                    <td>${fn:escapeXml(user.email)}</td>
+                    <td>${fn:escapeXml(user.username)}</td>
+                    <td>${fn:escapeXml(user.phone)}</td>
                     <td>${user.getRole()}</td>
                     <td>
                         ${user.isActive()}
@@ -58,7 +57,7 @@
                 </tr>
                 </c:forEach>
             </tbody>
-        </table>
+        </table></div>
         
     
     </body>
