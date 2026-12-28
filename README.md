@@ -1,5 +1,5 @@
-**Live demo:** https://cautious-cod-r7r94grq667fxjwg-8080.app.github.dev/FoodHub.jsp
-*(Runs in GitHub Codespaces, so it works only while the Codespace is running and port 8080 is set to Public.)*
+**Live demo:** https://foodhub-live.onrender.com
+*(Free hosting: if nobody has visited for a while, the first page takes about a minute to load.)*
 
 > **Note:** the updated website and the guide below apply to the [`live-ready` branch](https://github.com/nagarb96/Academic-Project-FoodHub/tree/live-ready). The code on `master` is the original version.
 
