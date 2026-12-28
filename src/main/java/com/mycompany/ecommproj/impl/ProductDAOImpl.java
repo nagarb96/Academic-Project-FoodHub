@@ -22,7 +22,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -49,7 +49,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -68,22 +68,6 @@ public class ProductDAOImpl implements ProductDAO{
         }
     }
     
-    public static void main(String[] args) {
-    
-        Product c = new Product();
-        c.setId(1);
-        c.setName("a");
-        c.setPrice(1);
-        c.setDescription("a");
-        c.setCategoryName("a");
-        c.setImageUrl("a");
-        
-        ProductDAO cdao = new ProductDAOImpl();
-        
-        cdao.update(c);
-
-        System.out.println("Updated!!");
-    }
 
     @Override
     public List<Product> getProduct() {
@@ -96,7 +80,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -142,7 +126,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -186,7 +170,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -212,7 +196,7 @@ public class ProductDAOImpl implements ProductDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             

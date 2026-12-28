@@ -20,7 +20,7 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Cart</title>
+        <title>Product</title>
         <link rel = "icon" href ="https://res.cloudinary.com/foodproject/image/upload/v1556708011/Logo/food_hub.png"> 
         <link href="FoodHub.css" rel="Stylesheet">
         <c:import url="Bootstrap link.jsp"></c:import>
@@ -42,7 +42,7 @@
                     
                     <input type="hidden" name="productid" value="${currentProduct.getId()}">
                     <input type="hidden" name="userid" value="${sessionScope.currUser.getEmail()}">
-                    <table class="table table-striped">
+                    <div class="table-responsive"><table class="table table-striped">
 
                     <thead>
                         <tr>
@@ -54,7 +54,7 @@
                     </thead>
                          <tr>
         
-            <td><img src="${currentProduct.getImageUrl()}" class="img img-thumbnail" Style="width:20%; height:50%;" ></td>
+            <td><img src="${currentProduct.getImageUrl()}" class="img img-thumbnail" style="max-width:150px;" ></td>
             <td>${currentProduct.getName()}</td>
             <td><div class="form-group">
                     <select class="form-control" name="qty">
@@ -75,14 +75,14 @@
         
         </tr>
 
-    </table>
+    </table></div>
         <div style="text-align: center; padding-bottom: 10px;">
             <c:if test="${not empty sessionScope.currUser}">
-            <button type="submit" class="btn btn-primary">Add</button>
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
             </c:if>
                     
             <c:if test="${empty sessionScope.currUser}">
-            <button class="btn btn-danger"><a href="FoodHub.jsp" style="text-decoration: none; color: white;">Login To Buy</a></button>
+            <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#myModal">Login To Buy</button>
             </c:if>
         </div>
             </c:when>

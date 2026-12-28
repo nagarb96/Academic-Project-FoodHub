@@ -20,7 +20,7 @@ public class CategoryDAOImpl implements CategoryDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -44,7 +44,7 @@ public class CategoryDAOImpl implements CategoryDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -61,19 +61,6 @@ public class CategoryDAOImpl implements CategoryDAO{
         }
     }
     
-    public static void main(String[] args) {
-    
-        Category c = new Category();
-        c.setId(1);
-        c.setName("a");
-        c.setDescription("a");
-        
-        CategoryDAO cdao = new CategoryDAOImpl();
-        
-        cdao.update(c);
-
-        System.out.println("Updated!!");
-    }
 
     @Override
     public List<Category> getCategory() {
@@ -86,7 +73,7 @@ public class CategoryDAOImpl implements CategoryDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -122,7 +109,7 @@ public class CategoryDAOImpl implements CategoryDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -148,7 +135,7 @@ public class CategoryDAOImpl implements CategoryDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             

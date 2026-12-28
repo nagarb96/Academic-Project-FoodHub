@@ -28,7 +28,7 @@
         
         
 <div class="container">
-    <h2 style="text-align: center;">Edit user ${empty currCat}</h2>
+    <h2 style="text-align: center;">Edit user</h2>
 
   <form  action="EditUserToDB" method="post" >
     <div class="form-group">

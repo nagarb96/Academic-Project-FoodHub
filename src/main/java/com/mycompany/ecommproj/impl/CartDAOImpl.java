@@ -21,7 +21,7 @@ public class CartDAOImpl implements CartDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -44,7 +44,7 @@ public class CartDAOImpl implements CartDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -74,7 +74,7 @@ public class CartDAOImpl implements CartDAO{
         try {
         Class.forName("com.mysql.jdbc.Driver");
         
-        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+        Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
         
         PreparedStatement  pstmt = conn.prepareStatement(query);
         pstmt.setInt(1,id);
@@ -102,7 +102,7 @@ public class CartDAOImpl implements CartDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             
@@ -149,7 +149,7 @@ public class CartDAOImpl implements CartDAO{
             
             Class.forName("com.mysql.jdbc.Driver");
             
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/ecomm", "root", "root");
+            Connection conn = com.mycompany.ecommproj.util.Db.getConnection();
             
             PreparedStatement pstmt = conn.prepareStatement(query);
             

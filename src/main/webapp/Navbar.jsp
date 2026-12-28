@@ -1,10 +1,10 @@
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <c:import url="Bootstrap link.jsp"></c:import>
     </head>
 <body>
     <nav class="navbar navbar-inverse" style="border-radius: 0px;">
@@ -21,15 +21,15 @@
                 <ul class="nav navbar-nav">
                     <li><a href="FoodHub.jsp">Home</a></li>
                     <li><a href="Menu.jsp">Menu</a></li>
-                    <li><a href="Contactus.jsp" style="">Contact Us</a></li>
                     <li><a href="Aboutus.jsp">About Us</a></li>
+                    <li><a href="Contactus.jsp" style="">Contact Us</a></li>
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
                 <c:choose>
                     <c:when test="${not empty sessionScope.currUser}">
-                        <li><a href="#" class="btn btn-link" >Welcome,  ${sessionScope.currUser.getUsername()}</a></li>
-                        <li><a href="ViewCartItems.jsp"><span class="glyphicon glyphicon-shopping-cart"></span>Cart</a></li>
-                        <li><a href="Logout"  class="btn btn-link"><span class="glyphicon glyphicon-off" style="color: red;"></span></a></li>                        
+                        <li><p class="navbar-text">Welcome,  ${fn:escapeXml(sessionScope.currUser.username)}</p></li>
+                        <li><a href="ViewCartItems.jsp"><span class="glyphicon glyphicon-shopping-cart"></span> Cart</a></li>
+                        <li><a href="Logout"  class="btn btn-link"><span class="glyphicon glyphicon-off" style="color: red;"></span> <span class="visible-xs-inline">Logout</span></a></li>                        
                     </c:when>
                     <c:otherwise>
                         <li><a href="#" class="btn btn-link" data-toggle="modal" data-target="#myModals"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
@@ -38,18 +38,19 @@
                 </c:choose>
                 </ul>
 
-                <div class="container">
-                <div class="row">
-                <div class="col-md-12">
-                <div class="modal fade" id="myModal" role="dialog">
+                </div>
+        </div>
+    </nav>
+
+    <div class="modal fade" id="myModal" role="dialog">
                 <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title" style="text-align: center;">LogIn</h4>
+                            <h4 class="modal-title" style="text-align: center;">Log In</h4>
                 </div>
                 <div class="modal-body">
-                    <form class="form-horizontal" action="LoginUser">
+                    <form class="form-horizontal" action="LoginUser" method="post">
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="email">Email:</label>
                 <div class="col-sm-10">
@@ -78,11 +79,8 @@
                 </div>
                 </div>
                 </div>
-                        
-                <div class="container">
-                <div class="row">
-                <div class="col-md-12">
-                <div class="modal fade" id="myModals" role="dialog">
+
+<div class="modal fade" id="myModals" role="dialog">
                 <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                 <div class="modal-header">
@@ -95,28 +93,28 @@
                 <div class="form-group">
                 <label class="control-label col-sm-2" for="email">Email:</label>
                 <div class="col-sm-10">
-                <input type="email" class="form-control" id="email" name="catemail" placeholder="Enter email">
+                <input type="email" class="form-control" id="newemail" name="catemail" required placeholder="Enter email">
                 </div>
                 </div>
                 
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="username">Username:</label>
                 <div class="col-sm-10"> 
-                    <input type="text" class="form-control" name="catusername" id="pwd" placeholder="Enter Username">
+                    <input type="text" class="form-control" name="catusername" id="username" required placeholder="Enter Username">
                 </div>
                 </div>
                 
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="password">Password:</label>
                 <div class="col-sm-10"> 
-                    <input type="text" class="form-control" name="catpassword" id="pwd" placeholder="Enter password">
+                    <input type="password" class="form-control" name="catpassword" id="newpwd" required placeholder="Enter password">
                 </div>
                 </div>
                 
                 <div class="form-group">
                     <label class="control-label col-sm-2" for="contact">Contact:</label>
                 <div class="col-sm-10"> 
-                    <input type="text" class="form-control" name="catphone" id="pwd" placeholder="Enter Contact Number">
+                    <input type="text" class="form-control" name="catphone" id="contact" placeholder="Enter Contact Number">
                 </div>
                 </div>
 
@@ -130,15 +128,7 @@
                 </div>
                 </div>
                 </div>
-                </div>
-                </div>
-                </div>
-                </div>
-                </div>
-                </div>
-            </div>
-            </div>
-        </nav>
+
 
 </body>
 </html>

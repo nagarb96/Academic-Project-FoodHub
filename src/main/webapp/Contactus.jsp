@@ -11,6 +11,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Contact Us</title>
+        <c:import url="Bootstrap link.jsp"></c:import>
         <link rel = "icon" href ="https://res.cloudinary.com/foodproject/image/upload/v1556708011/Logo/food_hub.png">
         <link href="FoodHub.css" rel="Stylesheet">
         <style>
@@ -24,6 +25,7 @@
             margin-top: -20px;
         }
         #asd1{
+            padding-top: 30px;
             padding-bottom: 35px;
         }
     </style>
@@ -32,7 +34,7 @@
     <body>
         <c:import url="Navbar.jsp"></c:import>
         
-        <div class="container-fluid" id="asd">
+        <div class="container-fluid hero" id="asd">
   <div class="row">
     <div class="col-md-12">
       <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093030/Images/contact_1.jpg" width="100%">        
@@ -40,38 +42,33 @@
     </div>
 </div>
 
-        <div class="container-fluid" style="background-image: url(https://res.cloudinary.com/foodproject/image/upload/v1521093047/Images/paper.jpg)" id="asd1">
+        <div class="container-fluid hero" style="background-image: url(https://res.cloudinary.com/foodproject/image/upload/v1521093047/Images/paper.jpg)" id="asd1">
   <div class="row">
-      <div class="col-md-12">
+      <div class="col-xs-12 contact-row">
+      <div class="contact-box">
       <h1 style="text-align: center;">Contact Us</h1>
-      </div>
-    <div class="col-md-8">
-      <form>
-        <h5>First Name:</h5>
-          <input type="text" palcaeholder="type name" style="width:100%; height: 30px;">
-          <h5>last Name:</h5>
-          <input type="text" palcaeholder="type name" style="width:100%; height: 30px;">
+      <form id="contactForm" onsubmit="document.getElementById('formNote').style.display='block'; return false;">
+          <h5>First Name:</h5>
+          <input type="text" class="form-control" placeholder="Enter first name" required>
+          <h5>Last Name:</h5>
+          <input type="text" class="form-control" placeholder="Enter last name">
           <h5>Email Id:</h5>
-          <input type="email" palcaeholder="type name" style="width:100%; height: 30px;">
+          <input type="email" class="form-control" placeholder="Enter email" required>
           <h5>Contact No.</h5>
-          <input type="email" palcaeholder="type name" style="width:100%; height: 30px;">
-        </form>
-        <form>
-          <h5>Country</h5>
-    <form action="/action_page.php">
-  <select name="Country" style="width:100%; height: 30px;">
-    <option value="India">India</option>
-    <option value="Meethapur Village">Meethapur Village</option>
-    <option value="Madanpur Village">Madanpur Village</option>
-    <option value="Dubai">Dubai</option>
-  </select>
-    </form><br>
-    <input type="button" value="Submit" style="background-color:limegreen; color: white; width: 100%; border-radius: 2px; border: 1px solid limegreen" >
-    </form> 
-
+          <input type="tel" class="form-control" placeholder="Enter contact number">
+          <h5>Location</h5>
+          <select name="Country" class="form-control">
+            <option value="India">India</option>
+            <option value="Meethapur Village">Meethapur Village</option>
+            <option value="Madanpur Village">Madanpur Village</option>
+            <option value="Dubai">Dubai</option>
+          </select>
+          <br>
+          <input type="submit" value="Submit" class="btn btn-success btn-block">
+          <p id="formNote" class="alert alert-info" style="display:none; margin-top:10px;">This is a demo form, so your message was not sent.</p>
+      </form>
       </div>
-      <div class="col-md-4">
-      <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/contact-us2.jpg" alt="contact" style="width: 100%; height: 300px;">
+      <img src="https://res.cloudinary.com/foodproject/image/upload/v1521093031/Images/contact-us2.jpg" alt="contact" class="contact-image">
       </div>
     </div>
 </div>

@@ -1,7 +1,5 @@
-<%@page import="java.util.HashMap"%>
 <%@page import="com.mycompany.ecommproj.model.Product"%>
 <%@page import="java.util.List"%>
-<%@page import="java.util.Map"%>
 <%@page import="com.mycompany.ecommproj.impl.ProductDAOImpl"%>
 <%@page import="com.mycompany.ecommproj.dao.ProductDAO"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -9,33 +7,10 @@
 <!DOCTYPE html>
 <%
     ProductDAO pdao = new ProductDAOImpl();
-    
-    String catName = request.getParameter("catName");
-    
-    System.out.println(catName == null);
-    
-    if( catName == null ){
-        request.setAttribute("productList", pdao.getProduct());
-        request.setAttribute("productMap",  pdao.getProductMap(pdao.getProduct()) );
-    }
-    else{
-        request.setAttribute("productList", pdao.getProduct(catName));
-     
-        System.out.println("PRODUCTS UNDER: " + catName);
-        System.out.println(pdao.getProduct(catName));
-        
-        Map<String, List<Product>> map = pdao.getProductMap(pdao.getProduct());
-        Map<String, List<Product>> map1 = new HashMap();
-        
-        map1.put(catName, map.get(catName));
-        
-        System.out.println("MAP UNDER: " + catName);
-        System.out.println(map1);
-        
-        request.setAttribute("productMap",  map1 );
-    }
-        
-
+    List<Product> all = pdao.getProduct();
+    request.setAttribute("allProducts", all);
+    request.setAttribute("productMap", pdao.getProductMap(all));
+    request.setAttribute("categories", new String[]{"Popular", "Meals", "Beverages", "Desserts"});
 %>
 <html>
     <head>
@@ -49,40 +24,27 @@
             
             * {box-sizing: border-box;font-family: 'Montserrat', sans-serif;
 }
-            .tab {
-                float: left;
-                background-color: #FFC300;
-                width: 30%;
-                height: complex;
-                }
-            .tab button {
-                display: inline-block;
-                float: right;
-                background-color: inherit;
-                color: #000;
-                padding: 18px 12px;
-                width: 100%;
-                border: none;
-                outline: none;
-                text-align: left;
-                cursor: pointer;
-                transition: 0.3s;
-                font-size: 16px;
-                }
-            
-            .tabcontent {
-                margin-left:30% ;
-                padding: 0px 12px;
-                border: 1px solid #ccc;
-                width: 70%;
-                border-left: none;
-                height: auto;
+            .layout { flex: 1 0 auto; display: flex; align-items: stretch; margin-top: -20px; }
+            .tab { background-color: #FFC300; width: 30%; }
+            .menu-logo { margin: 15px auto; }
+            .tab input { width: 90%; margin: auto; }
+            .menu-content { width: 70%; }
+            .tabcontent { padding: 0 12px; border-bottom: 1px solid #ccc; }
+            .product-list { display: flex; flex-wrap: wrap; justify-content: center; }
+            .product-card { width: 250px; max-width: 100%; margin: 10px; padding: 10px; text-align: center; word-wrap: break-word; }
+            .product-card img { width: 100%; height: 180px; object-fit: cover; }
+            @media (max-width: 767px) {
+                .layout { display: block; }
+                .tab, .menu-content { width: 100%; }
+                .tab { padding-bottom: 5px; }
+                .menu-logo { max-height: 100px; }
+                .sidetabbar { display: flex; flex-wrap: wrap; justify-content: center; }
             }
             .sidetabbar {
                 list-style-type: none;
                 padding: 20px;
             }
-            .sidetabbar li,a{
+            .sidetabbar li, .sidetabbar a{
                 padding: 8px 16px;
                 font-size: 20px;
             }
@@ -99,158 +61,49 @@
     
     <div class="layout">
        <div class="tab">
-            <img src="https://res.cloudinary.com/foodproject/image/upload/v1523024637/Logo/logo.png" style="padding: auto;">
-            <input type="search" placeholder="Search items...." class="form-control">
-<!--        <button class="tablinks" onclick="openCity(event, 'Popular')" id="defaultOpen">Popular</button>
-            <button class="tablinks" onclick="openCity(event, 'Meals')">Meals</button>
-            <button class="tablinks" onclick="openCity(event, 'Beverages')">Beverages</button>
-            <button class="tablinks" onclick="openCity(event, 'Desserts')">Desserts</button>
--->         
+            <img src="https://res.cloudinary.com/foodproject/image/upload/v1523024637/Logo/logo.png" class="img-responsive menu-logo" alt="logo">
+            <input type="search" id="search" placeholder="Search items...." class="form-control">
         <ul class="sidetabbar">
-            <li><a href="?catName=Popular" style="text-decoration: none;color: black;">Popular</a></li>
-            <li><a href="?catName=Meals" style="text-decoration: none;color: black;">Meals</a></li>
-            <li><a href="?catName=Beverages" style="text-decoration: none;color: black;">Beverages</a></li>
-            <li><a href="?catName=Desserts" style="text-decoration: none;color: black;">Desserts</a></li>
+            <c:forEach items="${categories}" var="cat">
+            <li><a href="?catName=${cat}" style="text-decoration: none;color: black;">${cat}</a></li>
+            </c:forEach>
         </ul>
         </div>
-        <c:if test="${empty param.catName or param.catName == 'Popular'}">
-        <div id="Popular" class="tabcontent">
-            <h3 style="text-align: center;font-family: cursive; color: red;">Popular</h3>
-            <hr/>
-        <div class="d-flex flex-reverse">
-        <div class="p-2" style="margin: 20px; ">
-        <c:forEach items="${productMap}" var="keyValuePair">
-        <c:if test="${not empty keyValuePair.value}">
-        <c:forEach items="${keyValuePair.value}" var="product">
-        <div style="display: inline-block;
-                        word-wrap: break-word;
-                        border: 0px solid;
-                        width: 250px;
-                        margin: 10px;
-                        padding: 10px;
-                        text-align:center;">
-            <img class="img img-thumbnail" src="${product.getImageUrl()}" style="margin: auto; object-fit: cover;">
-            <p title="${product.getDescription()}">${product.getName()}</p>
-            <h4>${product.getPrice()}</h4>
-            <a class="btn btn-success" href="ViewSingleProduct.jsp?id=${product.getId()}">Buy</a>
-        </div>
-        </c:forEach>
-        </c:if>
-        </c:forEach>
-        </div>
-        </div>
-        </div>
-    </c:if>
-        <c:if test="${empty param.catName or param.catName == 'Meals'}">
-        <div id="Meals" class="tabcontent">
-            <h3 style="text-align: center;font-family: cursive; color: red;">Meals</h3>
-            <hr/>
-        <div class="d-flex flex-reverse">
-        <div class="p-2" style="margin: 20px; ">
-        <c:forEach items="${productMap}" var="keyValuePair">
-        <c:if test="${not empty keyValuePair.value}">
-        <c:forEach items="${keyValuePair.value}" var="product">
-        <div style="display: inline-block;
-                        word-wrap: break-word;
-                        border: 0px solid;
-                        width: 250px;
-                        margin: 10px;
-                        padding: 10px;
-                        text-align:center;">
-            <img class="img img-thumbnail" src="${product.getImageUrl()}" style="margin: auto; object-fit: cover;">
-            <p title="${product.getDescription()}">${product.getName()}</p>
-            <h4>${product.getPrice()}</h4>
-            <a class="btn btn-success" href="ViewSingleProduct.jsp?id=${product.getId()}">Buy</a>
-        </div>
-        </c:forEach>
-        </c:if>
-        </c:forEach>
-        </div>
-        </div>
-        </div>
-        </c:if>
-        
-        <c:if test="${empty param.catName or param.catName == 'Beverages'}">
-        <div id="Beverages" class="tabcontent">
-            <h3 style="text-align: center;font-family: cursive; color: red;">Beverages</h3>
-            <hr/>
-        <div class="d-flex flex-reverse">
-        <div class="p-2" style="margin: 20px; ">
-        <c:forEach items="${productMap}" var="keyValuePair">
-        <c:if test="${not empty keyValuePair.value}">
-        <c:forEach items="${keyValuePair.value}" var="product">
-        <div style="display: inline-block;
-                        word-wrap: break-word;
-                        border: 0px solid;
-                        width: 250px;
-                        margin: 10px;
-                        padding: 10px;
-                        text-align:center;">
-            <img class="img img-thumbnail" src="${product.getImageUrl()}" style="margin: auto; object-fit: cover;">
-            <p title="${product.getDescription()}">${product.getName()}</p>
-            <h4>${product.getPrice()}</h4>
-            <a class="btn btn-success" href="ViewSingleProduct.jsp?id=${product.getId()}">Buy</a>
-        </div>
-        </c:forEach>
-        </c:if>
-        </c:forEach>
-        </div>
-        </div>
-        </div>
-    </c:if>
-    <c:if test="${empty param.catName or param.catName == 'Desserts'}">
-        
-        <div id="Desserts" class="tabcontent">
-            <h3 style="text-align: center;font-family: cursive; color: red;">Desserts</h3>
-            <hr/>
-        <div class="d-flex flex-reverse">
-        <div class="p-2" style="margin: 20px; ">
-        <c:forEach items="${productMap}" var="keyValuePair">
-        <c:if test="${not empty keyValuePair.value}">
-        <c:forEach items="${keyValuePair.value}" var="product">
-        <div style="display: inline-block;
-                        word-wrap: break-word;
-                        border: 0px solid;
-                        width: 250px;
-                        margin: 10px;
-                        padding: 10px;
-                        text-align:center;">
-            <img class="img img-thumbnail" src="${product.getImageUrl()}" style="margin: auto; object-fit: cover;">
-            <p title="${product.getDescription()}">${product.getName()}</p>
-            <h4>${product.getPrice()}</h4>
-            <a class="btn btn-success" href="ViewSingleProduct.jsp?id=${product.getId()}">Buy</a>
-        </div>
-        </c:forEach>
-        </c:if>
-        </c:forEach>
-        </div>
-        </div>
-        </div>
-        
-    </c:if>
-        
-        <script>
-            function openCity(evt, cityName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
-            for (i = 0; i < tabcontent.length; i++) {
-            tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-            tablinks[i].className = tablinks[i].className.replace(" active", "");
-            }
-            document.getElementById(cityName).style.display = "block";
-            evt.currentTarget.className += " active";
-            }
 
-// Get the element with id="defaultOpen" and click on it
-            document.getElementById("defaultOpen").click();
-            </script>
-        
+        <div class="menu-content">
+        <c:forEach items="${categories}" var="cat">
+        <c:if test="${empty param.catName or param.catName == cat}">
+        <c:set var="items" value="${cat == 'Popular' ? allProducts : productMap[cat]}"></c:set>
+        <div id="${cat}" class="tabcontent">
+            <h3 style="text-align: center;font-family: cursive; color: red;">${cat}</h3>
+            <hr/>
+            <div class="product-list">
+            <c:forEach items="${items}" var="product">
+                <div class="product-card">
+                    <img class="img img-thumbnail" src="${product.getImageUrl()}" alt="${product.getName()}">
+                    <p title="${product.getDescription()}">${product.getName()}</p>
+                    <h4>${product.getPrice()}</h4>
+                    <a class="btn btn-success" href="ViewSingleProduct.jsp?id=${product.getId()}">Buy</a>
+                </div>
+            </c:forEach>
+            <c:if test="${empty items}"><p>No items in this category yet.</p></c:if>
+            </div>
+        </div>
+        </c:if>
+        </c:forEach>
+        </div>
+
+        <script>
+            $("#search").on("input", function () {
+                var q = this.value.toLowerCase();
+                $(".product-card").each(function () {
+                    $(this).toggle($(this).find("p").text().toLowerCase().indexOf(q) !== -1);
+                });
+            });
+        </script>
     </div>
-    
-    
-    <c:import url="Footer.jsp"></c:import>
+
+
+<c:import url="Footer.jsp"></c:import>
     </body>
 </html>
